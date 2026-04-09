@@ -1,0 +1,388 @@
+/* ═══════════════════════════════════════════════
+   globals.css  —  Knotted with Love
+   All theme values live here as CSS variables.
+   Never hardcode colours in components.
+═══════════════════════════════════════════════ */
+@import "tailwindcss";
+
+/* ── THEME VARIABLES ── */
+:root {
+  /* Brand palette */
+  --primary-color: #c97b6e;
+  /* terracotta rose     */
+  --secondary-color: #e8c5b0;
+  /* warm peach          */
+  --accent-color: #8a5a6d;
+  /* dusty plum          */
+  --warm-color: #f2dac4;
+  /* soft linen          */
+  --muted-color: #b8967a;
+  /* earthy bronze       */
+
+  /* Surfaces */
+  --surface-color: #fdf6f0;
+  /* cream card bg       */
+  --background-color: #faf3ec;
+  /* warm page bg        */
+
+  /* Type */
+  --text-color: #3d2c28;
+  /* dark espresso       */
+  --text-light: #7a5c52;
+  /* mocha               */
+}
+
+/* ── RESET ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lora', serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── PAPER-GRAIN OVERLAY (adds tactile handmade feel) ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-color);
+  border-radius: 99px;
+}
+
+/* ── TYPOGRAPHY HELPERS ── */
+.text-primary {
+  color: var(--text-color);
+}
+
+.text-secondary {
+  color: var(--text-light);
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-body {
+  font-family: 'Lora', serif;
+}
+
+.font-sans {
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── GRADIENT TEXT ── */
+.grad-text {
+  background: linear-gradient(135deg,
+      var(--primary-color),
+      var(--accent-color) 60%,
+      #d4806b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── BLOB SHAPES (organic, handmade feel) ── */
+.blob {
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+}
+
+.blob2 {
+  border-radius: 40% 60% 30% 70% / 60% 40% 50% 50%;
+}
+
+.blob3 {
+  border-radius: 50% 50% 40% 60% / 40% 60% 50% 50%;
+}
+
+/* ── GLASSMORPHISM CARD ── */
+.glass {
+  background: rgba(253, 246, 240, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  /* border: 1px solid rgba(255, 255, 255, 0.55); */
+}
+
+/* ── SHIMMER BUTTON ── */
+.btn-shimmer {
+  background: linear-gradient(270deg,
+      var(--primary-color),
+      var(--accent-color),
+      var(--primary-color),
+      #e8967a);
+  background-size: 400% 400%;
+  animation: shimmer 4s linear infinite;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-shimmer:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 40px rgba(201, 123, 110, 0.42);
+}
+
+/* ── PRODUCT CARD ── */
+.product-card {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 28px 60px rgba(138, 90, 109, 0.2);
+}
+
+.product-card:hover .card-tag {
+  transform: rotate(-6deg) scale(1.1);
+}
+
+.card-tag {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── OCCASION CARD ── */
+.occ-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.occ-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.occ-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+}
+
+.occ-card:hover::after {
+  opacity: 1;
+}
+
+/* ── TESTIMONIAL CARD ── */
+.testi-card {
+  background: rgba(253, 246, 240, 0.8);
+  border: 1.5px solid rgba(201, 123, 110, 0.18);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.testi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(138, 90, 109, 0.15);
+}
+
+/* ── NAV LINK ── */
+.nav-link {
+  position: relative;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-light);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  border-radius: 99px;
+  transition: width 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── WAVY DIVIDERS ── */
+.wavy {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.wavy svg {
+  display: block;
+  width: 100%;
+}
+
+/* ── FLOATING DECO ── */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.18;
+  font-size: 2rem;
+}
+
+/* ── THREAD SVG LINES ── */
+.thread-line {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.10;
+}
+
+/* ── STAR RATING ── */
+.star {
+  color: #e8a87c;
+  font-size: 1rem;
+}
+
+/* ═══════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes floatR {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse2 {
+
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-floatR {
+  animation: floatR 5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 6s linear infinite;
+}
+
+.animate-fadeUp {
+  animation: fadeUp .7s ease both;
+}
+
+.animate-pulse2 {
+  animation: pulse2 3s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+
+/* tag animation */
+@keyframes tagSwing {
+  0% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(6deg);
+  }
+
+  100% {
+    transform: rotate(-6deg);
+  }
+}
+
+.tag-swing {
+  transform-origin: top center;
+  animation: tagSwing 4s ease-in-out infinite;
+}
